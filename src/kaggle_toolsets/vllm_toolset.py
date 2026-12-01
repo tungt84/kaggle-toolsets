@@ -7,61 +7,34 @@ def install_vllm():
     import os
     if check_tpu() == False:
         print("Install vllm for GPU/CPU")
-        run_command("pip install uv -q")
-        run_command("uv pip install https://github.com/vllm-project/vllm/releases/download/v0.24.0/vllm-0.24.0+cu129-cp38-abi3-manylinux_2_28_x86_64.whl --system  -q")
+        run_command("pip install uv")
+        run_command("uv pip install https://github.com/vllm-project/vllm/releases/download/v0.24.0/vllm-0.24.0+cu129-cp38-abi3-manylinux_2_28_x86_64.whl --system")
     else:
         print("Install vllm")
         
         # Cài đặt uv và gỡ các thư viện cũ
-        run_command("pip install uv -q")
-        run_command("pip uninstall jax jaxlib libtpu torch torchvision torchaudio -y -q")
+        run_command("pip install uv")
+        run_command("pip uninstall jax jaxlib libtpu torch torchvision torchaudio -y")
         run_command("rm -rf vllm")
         # Clone repository
         run_command("git clone --branch releases/v0.19.0 https://github.com/vllm-project/vllm.git")
         
         # Cài đặt qua uv trong thư mục vllm
-        run_command("cd vllm && uv pip install -r requirements/tpu.txt --system -q")
-        run_command('cd vllm && VLLM_TARGET_DEVICE="tpu" uv pip install -e . --system -q')
-        run_command("cd vllm && uv pip install git+https://github.com/jiejiezi0v0/tpu-inference.git --system -U --pre -q")
+        run_command("cd vllm && uv pip install -r requirements/tpu.txt --system")
+        run_command('cd vllm && VLLM_TARGET_DEVICE="tpu" uv pip install -e . --system')
+        run_command("cd vllm && uv pip install git+https://github.com/jiejiezi0v0/tpu-inference.git --system -U --pre")
 
-        run_command('uv pip install --upgrade "datasets>=2.20.0" --system -q')
+        run_command('uv pip install --upgrade "datasets>=2.20.0" --system')
 
-        run_command('uv pip uninstall -y huggingface-hub --system -q')
-        run_command('uv pip install "huggingface-hub>=0.34.0,<1.0" --system -q')
-        run_command('uv pip uninstall -y numpy --system -q')
-        run_command('uv pip install "numpy<=2.3" --system -q')
+        run_command('uv pip uninstall -y huggingface-hub --system')
+        run_command('uv pip install "huggingface-hub>=0.34.0,<1.0" --system')
+        run_command('uv pip uninstall -y numpy --system')
+        run_command('uv pip install "numpy<=2.3" --system')
 
-        run_command('pip uninstall -y prometheus-fastapi-instrumentator -q')
-        run_command('pip install -U prometheus-fastapi-instrumentator -q')
+        run_command('pip uninstall -y prometheus-fastapi-instrumentator')
+        run_command('pip install -U prometheus-fastapi-instrumentator')
 
-        run_command('cp /usr/local/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/routing.py /usr/local/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/routing.py.bak')
-
-    
-        from pathlib import Path
-        p = Path("/usr/local/lib/python3.12/site-packages/prometheus_fastapi_instrumentator/routing.py")
-        bak = p.with_suffix(".py.bak")
-        if not bak.exists():
-            p.replace(bak)  # move original to backup
-            bak = p.with_suffix(".py.bak")
-        else:
-            # nếu đã có backup, giữ nguyên và load file gốc từ backup
-            pass
-        s = bak.read_text()
-        
-        old = "route_name = route.path"
-        new = (
-            "route_name = getattr(route, 'path', None)\n"
-            "            if route_name is None:\n"
-            "                route_name = getattr(route, 'prefix', None)\n"
-            "            if route_name is None:\n"
-            "                continue"
-        )
-        if old not in s:
-            print('Không tìm thấy chuỗi cần thay thế; kiểm tra file thủ công.')
-        else:
-            s = s.replace(old, new)
-            p.write_text(s)
-            print('Đã patch', p)
+       
 
 
 
