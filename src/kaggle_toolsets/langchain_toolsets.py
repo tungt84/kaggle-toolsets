@@ -4,19 +4,19 @@ def install_langchain():
     """
     Install the langchain package using pip.
     """
-    run_command("pip install -U langchain langchain-core  -q")
+    run_command("pip install -U langchain langchain-core")
 
 def install_langgraph():
     """
     Install the langgraph package using pip.
     """
-    run_command("pip install -U langgraph -q")
+    run_command("pip install -U langgraph")
 
 def install_langgraph_openai():
     """
     Install the langgraph-openai package using pip.
     """
-    run_command("pip install -U langchain-openai -q")
+    run_command("pip install -U langchain-openai")
 
 def install_langgraph_bundle():
     """
@@ -25,4 +25,4 @@ def install_langgraph_bundle():
     install_langchain()
     install_langgraph()
     install_langgraph_openai()
-    run_command("pip install pydantic -q")
+    run_command("pip install pydantic")
