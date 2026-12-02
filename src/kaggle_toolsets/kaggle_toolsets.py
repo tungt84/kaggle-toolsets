@@ -100,3 +100,21 @@ def create_folder(folder_path: str) -> None:
     path = Path(folder_path)
     path.mkdir(parents=True, exist_ok=True)
     print(f"Thư mục đã sẵn sàng: {path.resolve()}")
+
+def export_all_package(default_path="/kaggle/working/all_packages"):
+    """
+    Xuất tất cả các package đã cài đặt trong môi trường hiện tại ra file requirements.txt.
+    """
+    run_command(f"mkdir -pv {default_path}/wheels")
+    run_command(f"pip freeze > {default_path}/requirements.txt")
+    print("Đã xuất tất cả package ra requirements.txt")
+    run_command(f"pip download -r {default_path}/requirements.txt -d {default_path}/wheels")
+    print("Đã tải tất cả package về thư mục wheels")
+
+def restore_all_package(default_path="/kaggle/working/all_packages"):
+    """
+    Cài đặt tất cả các package từ file requirements.txt đã xuất trước đó.
+    """
+    run_command(f"pip install --no-index --find-links={default_path}/wheels -r {default_path}/requirements.txt")
+    print("Đã cài đặt tất cả package từ requirements.txt")
+    

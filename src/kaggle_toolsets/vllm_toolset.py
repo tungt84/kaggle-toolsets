@@ -18,10 +18,13 @@ def install_vllm():
         run_command("rm -rf vllm")
         # Clone repository
         run_command("git clone --branch releases/v0.19.0 https://github.com/vllm-project/vllm.git")
-        
+        wheels_path = "/kaggle/working/all_packages/wheels"
         # Cài đặt qua uv trong thư mục vllm
         run_command("cd vllm && uv pip install -r requirements/tpu.txt --system")
-        run_command('cd vllm && VLLM_TARGET_DEVICE="tpu" uv pip install -e . --system')
+        run_command(f"mkdir -p {wheels_path}")
+        run_command(f'cd vllm && VLLM_TARGET_DEVICE="tpu" pip wheel . -w {wheels_path}')
+        run_command(f'pip install {wheels_path}/vllm-0.19.0*.whl')
+
         #run_command("cd vllm && uv pip install git+https://github.com/jiejiezi0v0/tpu-inference.git --system -U --pre")
         run_command('uv pip install "tpu-inference==0.12.0" --system')
 
