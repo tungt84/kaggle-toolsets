@@ -22,7 +22,8 @@ def install_vllm():
         # Cài đặt qua uv trong thư mục vllm
         run_command("cd vllm && uv pip install -r requirements/tpu.txt --system")
         run_command('cd vllm && VLLM_TARGET_DEVICE="tpu" uv pip install -e . --system')
-        run_command("cd vllm && uv pip install git+https://github.com/jiejiezi0v0/tpu-inference.git --system -U --pre")
+        #run_command("cd vllm && uv pip install git+https://github.com/jiejiezi0v0/tpu-inference.git --system -U --pre")
+        run_command('uv pip install "tpu-inference==0.12.0" --system')
 
         run_command('uv pip install --upgrade "datasets>=2.20.0" --system')
 
