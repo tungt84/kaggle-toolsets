@@ -101,7 +101,7 @@ def start_vllm_server_score(cmd):
         threading.Thread(target=stream_output, daemon=True).start()
         return process
 
-    def wait_for_server(timeout=1800):
+    def wait_for_server(timeout=1200):
         import requests
 
         start = time.time()
